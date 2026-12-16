@@ -7,6 +7,8 @@ import Navbar from "./components/Navbar";
 import Login from "./pages/Login";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
+import AboutUs from "./AboutUs";
+import MyAccount from "./MyAccount";
 
 function App() {
   return (
@@ -16,9 +18,12 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
-          <Route path="/account" element={<Login />} />
+          <Route path="/account" element={<MyAccount />} />
+<Route path="/login" element={<Login />} />
           {/* Dynamic Routing */}
           <Route path="/products/:id" element={<SingleProduct />} />
+
+        <Route path="/AboutUs" element={<AboutUs />} />
         </Routes>
 
         <Footer />
