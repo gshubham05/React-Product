@@ -8,12 +8,18 @@ function Products() {
     setAllProducts(productItems);
   }, []);
   return (
-    <div>
-      Products
+    <div className="p-5">
       {allProducts ? (
-        <div className="container">
+        <div className="flex flex-wrap  gap-10 items-center justify-center">
           {allProducts.map((i, index) => (
-            <Cards id={i.id} key={index} title={i.title} image={i.image} />
+            <Cards
+              id={i.id}
+              key={index}
+              d
+              title={i.title}
+              image={i.image}
+              price={i.price}
+            />
           ))}
         </div>
       ) : (

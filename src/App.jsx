@@ -3,17 +3,25 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Home from "./pages/Home";
 import SingleProduct from "./pages/SingleProduct";
 import Products from "./pages/Products";
+import Navbar from "./components/Navbar";
+import Login from "./pages/Login";
+import Footer from "./components/Footer";
+import Hero from "./components/Hero";
 
 function App() {
   return (
     <div>
       <BrowserRouter>
+        <Navbar />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
+          <Route path="/account" element={<Login />} />
           {/* Dynamic Routing */}
           <Route path="/products/:id" element={<SingleProduct />} />
         </Routes>
+
+        <Footer />
       </BrowserRouter>
     </div>
   );
