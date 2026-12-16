@@ -240,3 +240,9 @@ export let productItems = [
     }
   }
 ]
+
+
+
+
+// productItems.sort((a,b)=>a.price -b.price) -> asc
+// productItems.sort((a,b)=>b.price -a.price) -> dsc
