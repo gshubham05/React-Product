@@ -12,9 +12,39 @@ function SingleProduct() {
   }, [id]);
   //   let id = useParams().id;
   return (
-    <div>
-      SingleProduct {id}
-      {found ? <img src={found.image} /> : "data nahi hain "}
+    <div className="flex flex-row gap-5 w-250 h-120 shadow-2xl mt-20 ml-50 rounded-xl">
+      {found ? (
+        <img className="w-70 h-80 mx-5 my-10" src={found.image} />
+      ) : (
+        "Data Not Found "
+      )}
+      <div className="flex flex-col gap-7 mt-10 ml-10">
+        {found ? (
+          <p className="text-2xl font-medium">{found.category}</p>
+        ) : (
+          "No data found"
+        )}
+        {found ? (
+          <p className="text-xl font-medium gap-5">{found.title}</p>
+        ) : (
+          "No data found"
+        )}
+        {found ? (
+          <p className="text-xl font-medium gap-5">{found.price}</p>
+        ) : (
+          "No data found"
+        )}
+        {found ? (
+          <p className="text-xl font-light gap-5 w-130 ">{found.description}</p>
+        ) : (
+          "No data found"
+        )}
+        {found ? (
+          <p className="text-xl font-medium gap-5">{found.rating.rate}</p>
+        ) : (
+          "No data found"
+        )}
+      </div>
     </div>
   );
 }

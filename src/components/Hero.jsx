@@ -8,10 +8,10 @@ function Hero() {
   const navigate = useNavigate();
   return (
     <section
-      className="relative min-h-[500px] md:min-h-[600px] flex items-center bg-cover bg-top bg-no-repeat "
+      className="relative  min-h-[800px]  flex items-center bg-cover bg-top bg-no-repeat  "
       style={{ backgroundImage: `url(${heroBG})` }}
     >
-      <div className="pl-210 py-16 ">
+      <div className="pl-210 pt-40 ">
         <div className="max-w-xl text-white">
           <span className="text-emerald-300 font-semibold uppercase tracking-widest text-sm">
             Welcome to GreenAuth Store
@@ -30,13 +30,9 @@ function Hero() {
           <div className="flex flex-wrap gap-4 mt-8">
             <button
               onClick={() => navigate("/products")}
-              className="bg-emerald-500 hover:bg-emerald-400 text-white px-8 py-3 rounded-full font-semibold transition"
+              className="bg-emerald-500 hover:bg-emerald-400 text-white px-8 py-3 rounded-xl font-semibold  text-lg"
             >
-              Shop Now
-            </button>
-
-            <button className="border border-emerald-300 hover:bg-emerald-800 text-white px-8 py-3 rounded-full font-semibold transition">
-              Explore More
+              Explore Collection
             </button>
           </div>
         </div>
