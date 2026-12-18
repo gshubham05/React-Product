@@ -7,6 +7,16 @@ function Products() {
   let [allProducts, setAllProducts] = useState(false);
   let [sort, setSort] = useState("");
   let [search, setSearch] = useState("");
+
+  const [category, setcategory] = useState([]);
+  function handleCategory(e) {
+    const value = e.target.value;
+    if (e.target.checked) {
+      setcategory([...category, value]);
+    } else {
+      setcategory(category.filter((i) => i !== value));
+    }
+  }
   useEffect(() => {
     let productCopy = [...productItems];
     // let productCopy = productItems.slice()
@@ -19,14 +29,17 @@ function Products() {
     if (sort == "low") {
       productCopy.sort((a, b) => a.price - b.price);
     }
+    if (category.length > 0) {
+      productCopy = productCopy.filter((i) => category.includes(i.category));
+    }
     if (sort == "high") {
       productCopy.sort((a, b) => b.price - a.price);
     }
     setAllProducts(productCopy);
-  }, [sort, search]);
+  }, [sort, search, category]);
   return (
     <div className=" flex flex-row gap-3 min-w-0">
-      <Filter />
+      <Filter handleCategory={handleCategory} />
       <div className="p-5 flex flex-col">
         <div className="flex flex-row justify-end p-5 m-5 gap-3 ">
           <input

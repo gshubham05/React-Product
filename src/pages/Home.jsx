@@ -3,7 +3,7 @@ import Hero from "../components/Hero";
 import SaleBanner from "../components/SaleBanner";
 import Products from "../pages/Products";
 import Trending from "../components/Trending";
-import WhyUs from "../components/WhyUs";
+import AboutUs from "../AboutUs";
 
 function Home() {
   return (
@@ -11,7 +11,7 @@ function Home() {
       <Hero />
       <Trending />
       <SaleBanner />
-      <WhyUs />
+      <AboutUs />
     </>
   );
 }
