@@ -1,11 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { productItems } from "../assets/assets";
+import { UserContext } from "../Context/UserContext";
 
 function SingleProduct() {
   console.log(useParams());
   let { id } = useParams();
   let [found, setFound] = useState(false);
+  let { addToCart } = useContext(UserContext);
   useEffect(() => {
     let d = productItems.find((i) => i.id == id);
     setFound(d);
@@ -48,7 +50,10 @@ function SingleProduct() {
           <button className="bg-orange-600 px-10 py-2 rounded-lg hover:bg-orange-800 cursor-pointer">
             Buy
           </button>
-          <button className="bg-orange-600 px-10 py-2  rounded-lg hover:bg-orange-800 cursor-pointer">
+          <button
+            onClick={() => addToCart({ found, id })}
+            className="bg-orange-600 px-10 py-2  rounded-lg hover:bg-orange-800 cursor-pointer"
+          >
             Add to cart
           </button>
         </div>
