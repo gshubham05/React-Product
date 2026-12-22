@@ -1,35 +1,45 @@
-import React from "react";
+import React, { useState } from "react";
+import { productItems } from "../assets/assets";
 
-function Filter() {
+function Filter({ handleCategory }) {
   return (
-    <div className="flex flex-col gap-7 pl-6 w-100 shrink-0 border pt-3 mt-35 ml-3 rounded-md">
+    <div className="flex flex-col gap-7 pl-6 w-100 h-100 shrink-0 border pt-3 mt-35 ml-3 rounded-md">
       <p className="text-3xl pl-25 font-medium">FILTERS</p>
       <hr />
       <div className="flex flex-col text-2xl gap-1">
         <p className="font-medium text-2xl">BRAND</p>
+
         <label className="flex items-center gap-5">
-          <input type="checkbox" />
-          Apple
+          <input
+            type="checkbox"
+            value={"men's clothing"}
+            onChange={handleCategory}
+          />
+          Men
         </label>
         <label className="flex items-center gap-5">
-          <input type="checkbox" />
-          Puma
+          <input
+            type="checkbox"
+            value={"women's clothing"}
+            onChange={handleCategory}
+          />
+          Women
         </label>
         <label className="flex items-center gap-5">
-          <input type="checkbox" />
-          Adidas
+          <input type="checkbox" value={"jewelery"} onChange={handleCategory} />
+          Jewelery
         </label>
-        <label className="flex items-center gap-5">
-          <input type="checkbox" />
-          Nicky
-        </label>
-        <label className="flex items-center gap-5">
-          <input type="checkbox" />
-          Samsung
+        <label className="flex items-center gap-5 ">
+          <input
+            type="checkbox"
+            value={"electronics"}
+            onChange={handleCategory}
+          />
+          Electronics
         </label>
       </div>
-      <hr />
-      <div className="flex flex-col text-2xl gap-1">
+
+      {/* <div className="flex flex-col text-2xl gap-1">
         <p className="font-medium text-2xl">COLOR</p>
         <label className="flex items-center gap-5">
           <input type="checkbox" />
@@ -57,8 +67,8 @@ function Filter() {
           Orange
         </label>
       </div>
-      <hr />
-      <div className="flex flex-col text-2xl gap-5">
+      <hr /> */}
+      {/* <div className="flex flex-col text-2xl gap-5">
         <p className="font-medium text-2xl">DISCOUNT RANGE</p>
         <label className="flex items-center gap-5">
           <input type="checkbox" />
@@ -80,7 +90,7 @@ function Filter() {
           <input type="checkbox" />
           50% and Above
         </label>
-      </div>
+      </div> */}
     </div>
   );
 }
