@@ -3,7 +3,7 @@ import { productItems } from "../assets/assets";
 
 function Filter({ handleCategory }) {
   return (
-    <div className="flex flex-col gap-7 pl-6 w-100 shrink-0 border pt-3 mt-35 ml-3 rounded-md">
+    <div className="flex flex-col gap-7 pl-6 w-100 h-100 shrink-0 border pt-3 mt-35 ml-3 rounded-md">
       <p className="text-3xl pl-25 font-medium">FILTERS</p>
       <hr />
       <div className="flex flex-col text-2xl gap-1">
@@ -38,7 +38,7 @@ function Filter({ handleCategory }) {
           Electronics
         </label>
       </div>
-      <hr />
+
       {/* <div className="flex flex-col text-2xl gap-1">
         <p className="font-medium text-2xl">COLOR</p>
         <label className="flex items-center gap-5">

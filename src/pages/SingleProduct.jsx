@@ -1,20 +1,24 @@
 import React, { useContext, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { productItems } from "../assets/assets";
-import { UserContext } from "../Context/UserContext";
+import { dataCenter } from "../Context/DataContext";
 
 function SingleProduct() {
-  console.log(useParams());
+  // console.log(useParams());
   let { id } = useParams();
   let [found, setFound] = useState(false);
-  let { addToCart } = useContext(UserContext);
+  let [size, setSize] = useState("");
+
+  let { addToCart } = useContext(dataCenter);
+
   useEffect(() => {
     let d = productItems.find((i) => i.id == id);
     setFound(d);
+    // console.log(d);
   }, [id]);
   //   let id = useParams().id;
   return (
-    <div className="flex flex-row gap-5 w-250 h-140 shadow-2xl mt-20 ml-50 rounded-xl mb-10">
+    <div className="flex flex-row gap-5 w-250 pb-10 shadow-2xl mt-20 ml-50 rounded-xl mb-10">
       {found ? (
         <img className="w-70 h-80 mx-5 my-10" src={found.image} />
       ) : (
@@ -46,12 +50,26 @@ function SingleProduct() {
         ) : (
           "No data found"
         )}
+
+        <div className="flex gap-2">
+          {found
+            ? found.size.map((i, index) => (
+                <button
+                  key={index}
+                  onClick={() => setSize(i)}
+                  className={`${size == i ? "bg-red-800 text-white" : "border"} h-10 w-10 font-bold hover:bg-green-500`}
+                >
+                  {i}
+                </button>
+              ))
+            : ""}
+        </div>
         <div className=" flex flex-row gap-7 text-white">
           <button className="bg-orange-600 px-10 py-2 rounded-lg hover:bg-orange-800 cursor-pointer">
             Buy
           </button>
           <button
-            onClick={() => addToCart({ found, id })}
+            onClick={() => addToCart(found.id, size)}
             className="bg-orange-600 px-10 py-2  rounded-lg hover:bg-orange-800 cursor-pointer"
           >
             Add to cart

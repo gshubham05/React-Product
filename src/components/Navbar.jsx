@@ -1,35 +1,58 @@
-import React from "react";
+import React, { useContext } from "react";
 import { NavLink, Link } from "react-router-dom";
 import Products from "../pages/Products";
 import { useLocation } from "react-router-dom";
-import { ShoppingCart, User } from "lucide-react";
+import { ShoppingCart, User, Search } from "lucide-react";
+import { dataCenter } from "../Context/DataContext";
 
 function Navbar() {
   const location = useLocation();
   const isHome = location.pathname === "/";
+
+  let { totalCartCount } = useContext(dataCenter);
   return (
     <div
-      className={`w-full flex flex-row gap-7 justify-start py-5 pr-15 pl-10 text-2xl
-  ${
-    isHome
-      ? "absolute top-0 left-0 z-50 bg-transparent text-white"
-      : "relative bg-gray-800 text-white shadow-md"
-  }`}
+      className={` px-4 py-3 
+flex items-center justify-between 
+ text-white z-50
+${isHome ? "absolute top-2 left-0 right-0" : " bg-gray-800 relative shadow-md pt-5 pb-5"}`}
     >
-      <h2 className="text-3xl font-bold text-white mb-4 mr-150 ">
-        Green<span className="text-emerald-400">Auth</span>
-      </h2>
-      <NavLink to="/">Home</NavLink>
-      <NavLink to="/products">Products</NavLink>
+      <div className="flex">
+        <h2 className="text-3xl font-bold text-white  ">
+          Green<span className="text-emerald-400">Auth</span>
+        </h2>
+      </div>
 
-      <NavLink to="/AboutUs">About Us</NavLink>
+      <div className="flex gap-7 text-2xl ">
+        <NavLink to="/">Home</NavLink>
+        <NavLink to="/products">Products</NavLink>
 
-      <NavLink className="pl-10 ">
-        <ShoppingCart size={27} />
-      </NavLink>
-      <NavLink className="border-2 rounded-full py-2 px-3 ml-70" to="/account">
-        <User size={25} />
-      </NavLink>
+        <NavLink to="/AboutUs">About Us</NavLink>
+      </div>
+      <div className="flex gap-5 items-center">
+        <NavLink
+          className={`${" inline-block w-10 h-10 rounded-full text-lg p-2"}`}
+          to="/cart"
+        >
+          <Search size={30} />
+        </NavLink>
+        <NavLink className="relative" to="/cart">
+          <ShoppingCart size={27} />
+          {totalCartCount() == 0 ? (
+            ""
+          ) : (
+            <span className=" bg-green-600 items-center text-white text-center inline-block absolute top-0 left-5 text-lg rounded-full w-7 h-7">
+              {totalCartCount()}
+            </span>
+          )}
+        </NavLink>
+        <NavLink
+          className={`${" inline-block w-10 h-10 rounded-full text-lg p-2"}`}
+          to="/account"
+        >
+          <User size={30} />
+        </NavLink>
+      </div>
     </div>
   );
 }
