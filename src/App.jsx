@@ -9,6 +9,7 @@ import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import AboutUs from "./AboutUs";
 import MyAccount from "./MyAccount";
+import Cart from "./pages/Cart";
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
           <Route path="/products/:id" element={<SingleProduct />} />
 
         <Route path="/AboutUs" element={<AboutUs />} />
+        <Route path="/cart" element={<Cart />} />
         </Routes>
 
         <Footer />

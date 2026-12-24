@@ -8,7 +8,7 @@ function Hero() {
   const navigate = useNavigate();
   return (
     <section
-      className="relative  min-h-[800px]  flex items-center bg-cover bg-top bg-no-repeat  "
+      className="relative  min-h-200  flex items-center bg-cover bg-top bg-no-repeat  "
       style={{ backgroundImage: `url(${heroBG})` }}
     >
       <div className="flex gap-210 ">
