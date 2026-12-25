@@ -50,6 +50,7 @@ function GlobalData({ children }) {
     name,
     addToCart,
     totalCartCount,
+    cartItem,
   };
 
   useEffect(() => {

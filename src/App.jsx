@@ -10,6 +10,7 @@ import Hero from "./components/Hero";
 import AboutUs from "./AboutUs";
 import MyAccount from "./MyAccount";
 import Cart from "./pages/Cart";
+import Order from "./pages/Order";
 
 function App() {
   return (
@@ -20,12 +21,13 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/products" element={<Products />} />
           <Route path="/account" element={<MyAccount />} />
-<Route path="/login" element={<Login />} />
+          <Route path="/login" element={<Login />} />
           {/* Dynamic Routing */}
           <Route path="/products/:id" element={<SingleProduct />} />
 
-        <Route path="/AboutUs" element={<AboutUs />} />
-        <Route path="/cart" element={<Cart />} />
+          <Route path="/AboutUs" element={<AboutUs />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/order" element={<Order />} />
         </Routes>
 
         <Footer />
